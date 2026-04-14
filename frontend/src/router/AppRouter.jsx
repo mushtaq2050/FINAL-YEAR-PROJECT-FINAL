@@ -8,7 +8,6 @@ import UploadGenome from "../pages/UploadGenome";
 import AnalysisStatus from "../pages/AnalysisStatus";
 import Results from "../pages/Results";
 import Profile from "../pages/Profile";
-
 export default function AppRouter() {
   return (
     <Routes>

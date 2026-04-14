@@ -1,0 +1,27 @@
+.file-upload {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Label */
+.file-upload-label {
+  font-size: 16px;
+  color: #374151;
+  font-weight: 600;
+}
+
+/* Input */
+.file-upload-input {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* Selected file text */
+.file-upload-name {
+  font-size: 15px;
+  color: #374151;
+}

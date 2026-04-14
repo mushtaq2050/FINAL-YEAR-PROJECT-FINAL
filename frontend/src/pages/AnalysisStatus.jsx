@@ -1,6 +1,10 @@
+import { useNavigate } from "react-router-dom";
 import "./AnalysisStatus.css";
+import ProgressTracker from "../components/ProgressTracker";
 
 export default function AnalysisStatus() {
+  const navigate = useNavigate();
+
   const steps = [
     { name: "Genome Validation", status: "completed" },
     { name: "ORF Detection", status: "completed" },
@@ -9,6 +13,10 @@ export default function AnalysisStatus() {
     { name: "Mutation Detection", status: "pending" },
     { name: "Visualization", status: "pending" },
   ];
+
+  const handleViewResults = () => {
+    navigate("/results");
+  };
 
   return (
     <div className="analysis-status">
@@ -22,28 +30,22 @@ export default function AnalysisStatus() {
       <div className="analysis-status-box">
         <div className="analysis-status-summary">
           <h2>Current Job</h2>
-          <p><strong>Genome File:</strong> sample_genome_1.fasta</p>
-          <p><strong>Status:</strong> Running</p>
-          <p><strong>Started At:</strong> 2026-04-07 10:30 AM</p>
+          <p>
+            <strong>Genome File:</strong> sample_genome_1.fasta
+          </p>
+          <p>
+            <strong>Status:</strong> Running
+          </p>
+          <p>
+            <strong>Started At:</strong> 2026-04-07 10:30 AM
+          </p>
         </div>
 
-        <div className="analysis-status-progress">
-          <h2>Pipeline Progress</h2>
-          <div className="progress-bar">
-            <div className="progress-fill"></div>
-          </div>
-          <p className="progress-text">50% Completed</p>
-        </div>
+        <ProgressTracker steps={steps} />
 
-        <div className="analysis-status-steps">
-          <h2>Steps</h2>
-          {steps.map((step, index) => (
-            <div key={index} className={`status-step ${step.status}`}>
-              <span className="step-name">{step.name}</span>
-              <span className="step-status">{step.status}</span>
-            </div>
-          ))}
-        </div>
+        <button className="status-btn" onClick={handleViewResults}>
+          View Results
+        </button>
       </div>
     </div>
   );

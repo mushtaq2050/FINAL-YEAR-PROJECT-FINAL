@@ -1,9 +1,15 @@
 .footer {
-  background-color: #111827;
+  background-color: #1e3a8a;
   color: white;
+  padding: 18px 40px;
+  margin-top: 40px;
+}
+
+.footer-container {
   text-align: center;
-  padding: 12px;
-  position: fixed;
-  bottom: 0;
-  width: 100%;
+}
+
+.footer-container p {
+  font-size: 15px;
+  font-weight: 400;
 }

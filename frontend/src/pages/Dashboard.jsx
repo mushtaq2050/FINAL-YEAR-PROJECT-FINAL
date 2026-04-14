@@ -1,13 +1,31 @@
-import "./Dashboard.css";
 import { Link } from "react-router-dom";
+import "./Dashboard.css";
 
 export default function Dashboard() {
+  const recentAnalyses = [
+    {
+      fileName: "sample_genome_1.fasta",
+      status: "Completed",
+      date: "2026-04-07",
+    },
+    {
+      fileName: "bacteria_sequence.fa",
+      status: "Running",
+      date: "2026-04-08",
+    },
+    {
+      fileName: "virus_sample.txt",
+      status: "Pending",
+      date: "2026-04-09",
+    },
+  ];
+
   return (
     <div className="dashboard">
       <div className="dashboard-header">
         <h1 className="dashboard-title">Dashboard</h1>
         <p className="dashboard-subtitle">
-          Welcome to the Genome Annotation Portal
+          Welcome to your Genome Annotation Portal dashboard.
         </p>
       </div>
 
@@ -35,13 +53,20 @@ export default function Dashboard() {
 
       <div className="dashboard-actions">
         <h2>Quick Actions</h2>
+
         <div className="dashboard-action-buttons">
           <Link to="/upload" className="dashboard-btn">
-            Upload New Genome
+            Upload Genome
           </Link>
+
+          <Link to="/status" className="dashboard-btn">
+            Track Progress
+          </Link>
+
           <Link to="/results" className="dashboard-btn">
             View Results
           </Link>
+
           <Link to="/profile" className="dashboard-btn">
             My Profile
           </Link>
@@ -58,34 +83,21 @@ export default function Dashboard() {
                 <th>Genome File</th>
                 <th>Status</th>
                 <th>Date</th>
-                <th>Result</th>
+                <th>Action</th>
               </tr>
             </thead>
+
             <tbody>
-              <tr>
-                <td>sample_genome_1.fasta</td>
-                <td>Completed</td>
-                <td>2026-04-01</td>
-                <td>
-                  <Link to="/results">View</Link>
-                </td>
-              </tr>
-              <tr>
-                <td>sample_genome_2.fasta</td>
-                <td>Running</td>
-                <td>2026-04-03</td>
-                <td>
-                  <Link to="/status">Track</Link>
-                </td>
-              </tr>
-              <tr>
-                <td>mutant_sequence.fasta</td>
-                <td>Pending</td>
-                <td>2026-04-05</td>
-                <td>
-                  <Link to="/status">Track</Link>
-                </td>
-              </tr>
+              {recentAnalyses.map((analysis, index) => (
+                <tr key={index}>
+                  <td>{analysis.fileName}</td>
+                  <td>{analysis.status}</td>
+                  <td>{analysis.date}</td>
+                  <td>
+                    <Link to="/results">View</Link>
+                  </td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>

@@ -3,80 +3,41 @@
   margin-bottom: 80px;
 }
 
-.upload-genome-header {
+.upload-header {
   margin-bottom: 30px;
 }
 
-.upload-genome-title {
+.upload-title {
   font-size: 36px;
   color: #1e3a8a;
   margin-bottom: 8px;
 }
 
-.upload-genome-subtitle {
+.upload-subtitle {
   font-size: 16px;
   color: #6b7280;
 }
 
-.upload-genome-box {
-  max-width: 700px;
+/* Card (same as dashboard) */
+.upload-box {
   background-color: white;
-  padding: 30px;
+  padding: 25px;
   border-radius: 12px;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
 }
 
-.upload-genome-form-group {
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 20px;
-}
-
-.upload-genome-form-group label {
-  margin-bottom: 8px;
-  font-weight: bold;
-  color: #374151;
-}
-
-.upload-genome-form-group input,
-.upload-genome-form-group textarea {
-  padding: 12px;
-  border: 1px solid #d1d5db;
-  border-radius: 8px;
-  font-size: 15px;
-}
-
-.upload-genome-form-group input:focus,
-.upload-genome-form-group textarea:focus {
-  outline: none;
-  border-color: #1e3a8a;
-}
-
-.upload-genome-note {
-  background-color: #eff6ff;
-  border-left: 4px solid #1e3a8a;
-  padding: 15px;
-  border-radius: 8px;
-  margin-bottom: 20px;
-}
-
-.upload-genome-note p {
-  color: #374151;
-  margin-bottom: 6px;
-}
-
-.upload-genome-btn {
-  width: 100%;
-  padding: 14px;
+/* Button (same as dashboard) */
+.upload-btn {
+  margin-top: 20px;
   background-color: #1e3a8a;
   color: white;
-  border: none;
+  padding: 12px 18px;
   border-radius: 8px;
-  font-size: 16px;
   font-weight: bold;
+  border: none;
   cursor: pointer;
 }
 
-.upload-genome-btn:hover {
+.upload-btn:hover {
   background-color: #172554;
 }

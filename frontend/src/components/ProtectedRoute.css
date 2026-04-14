@@ -1,0 +1,158 @@
+.progress-tracker {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  margin-top: 20px;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.progress-header h2 {
+  font-size: 24px;
+  color: #1e3a8a;
+}
+
+.progress-percentage {
+  font-size: 16px;
+  font-weight: 700;
+  color: #2563eb;
+  background: #dbeafe;
+  padding: 8px 14px;
+  border-radius: 999px;
+}
+
+.progress-bar-wrapper {
+  width: 100%;
+  height: 14px;
+  background: #e5e7eb;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #2563eb, #3b82f6);
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+.progress-summary {
+  margin-bottom: 22px;
+}
+
+.progress-summary p {
+  font-size: 15px;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+.running-text {
+  color: #d97706;
+  font-weight: 500;
+}
+
+.progress-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.progress-step {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.step-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.step-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.step-badge.completed {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.step-badge.running {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.step-badge.pending {
+  background: #e5e7eb;
+  color: #6b7280;
+}
+
+.step-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.step-status {
+  font-size: 14px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+.step-status.completed {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.step-status.running {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.step-status.pending {
+  background: #e5e7eb;
+  color: #6b7280;
+}
+
+@media (max-width: 768px) {
+  .progress-tracker {
+    padding: 18px;
+  }
+
+  .progress-header h2 {
+    font-size: 20px;
+  }
+
+  .step-name {
+    font-size: 15px;
+  }
+
+  .progress-step {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

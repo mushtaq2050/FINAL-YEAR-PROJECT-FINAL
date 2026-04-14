@@ -1,34 +1,60 @@
 import "./Results.css";
+import ResultCard from "../components/ResultCard";
 
 export default function Results() {
+  const summary = {
+    totalOrfs: 24,
+    annotatedGenes: 18,
+    detectedMutations: 5,
+  };
+
   const orfResults = [
-    { id: "ORF-001", start: 120, end: 450, strand: "+" },
-    { id: "ORF-002", start: 600, end: 980, strand: "-" },
+    { id: "ORF001", start: 120, end: 560, strand: "+" },
+    { id: "ORF002", start: 890, end: 1450, strand: "-" },
+    { id: "ORF003", start: 1600, end: 2100, strand: "+" },
   ];
 
-  const annotations = [
-    { gene: "GeneA", function: "ATP binding protein", score: "95%" },
-    { gene: "GeneB", function: "Transport protein", score: "89%" },
+  const annotationResults = [
+    { gene: "geneA", function: "ATP-binding protein", confidence: "High" },
+    { gene: "geneB", function: "Membrane transporter", confidence: "Medium" },
+    { gene: "geneC", function: "DNA helicase", confidence: "High" },
   ];
 
-  const mutations = [
-    { position: 145, reference: "A", mutant: "G", type: "SNP" },
-    { position: 712, reference: "C", mutant: "T", type: "SNP" },
+  const mutationResults = [
+    { position: 245, reference: "A", mutant: "G", effect: "Missense" },
+    { position: 678, reference: "T", mutant: "C", effect: "Silent" },
+    { position: 1204, reference: "G", mutant: "A", effect: "Nonsense" },
   ];
 
   return (
-    <div className="results">
+    <div className="results-page">
       <div className="results-header">
         <h1 className="results-title">Analysis Results</h1>
         <p className="results-subtitle">
-          View predicted ORFs, functional annotations, and mutation details.
+          View genome annotation, ORFs, and detected mutations.
         </p>
       </div>
 
-      <div className="results-section">
-        <h2>ORF Detection Results</h2>
-        <div className="results-table-wrapper">
-          <table className="results-table">
+      <div className="results-summary">
+        <div className="results-summary-card">
+          <h3>Total ORFs</h3>
+          <p>{summary.totalOrfs}</p>
+        </div>
+
+        <div className="results-summary-card">
+          <h3>Annotated Genes</h3>
+          <p>{summary.annotatedGenes}</p>
+        </div>
+
+        <div className="results-summary-card">
+          <h3>Detected Mutations</h3>
+          <p>{summary.detectedMutations}</p>
+        </div>
+      </div>
+
+      <div className="results-container">
+        <ResultCard title="ORF Detection Results">
+          <table>
             <thead>
               <tr>
                 <th>ORF ID</th>
@@ -48,57 +74,51 @@ export default function Results() {
               ))}
             </tbody>
           </table>
-        </div>
-      </div>
+        </ResultCard>
 
-      <div className="results-section">
-        <h2>Functional Annotation</h2>
-        <div className="results-table-wrapper">
-          <table className="results-table">
+        <ResultCard title="Functional Annotation Results">
+          <table>
             <thead>
               <tr>
                 <th>Gene</th>
-                <th>Predicted Function</th>
-                <th>Confidence Score</th>
+                <th>Function</th>
+                <th>Confidence</th>
               </tr>
             </thead>
             <tbody>
-              {annotations.map((item, index) => (
+              {annotationResults.map((item, index) => (
                 <tr key={index}>
                   <td>{item.gene}</td>
                   <td>{item.function}</td>
-                  <td>{item.score}</td>
+                  <td>{item.confidence}</td>
                 </tr>
               ))}
             </tbody>
           </table>
-        </div>
-      </div>
+        </ResultCard>
 
-      <div className="results-section">
-        <h2>Mutation Detection</h2>
-        <div className="results-table-wrapper">
-          <table className="results-table">
+        <ResultCard title="Mutation Detection Results">
+          <table>
             <thead>
               <tr>
                 <th>Position</th>
                 <th>Reference</th>
                 <th>Mutant</th>
-                <th>Type</th>
+                <th>Effect</th>
               </tr>
             </thead>
             <tbody>
-              {mutations.map((mutation, index) => (
+              {mutationResults.map((mutation, index) => (
                 <tr key={index}>
                   <td>{mutation.position}</td>
                   <td>{mutation.reference}</td>
                   <td>{mutation.mutant}</td>
-                  <td>{mutation.type}</td>
+                  <td>{mutation.effect}</td>
                 </tr>
               ))}
             </tbody>
           </table>
-        </div>
+        </ResultCard>
       </div>
     </div>
   );

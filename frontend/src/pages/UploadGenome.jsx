@@ -1,41 +1,41 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "./UploadGenome.css";
+import FileUpload from "../components/FileUpload";
 
 export default function UploadGenome() {
+  const [file, setFile] = useState(null);
+  const navigate = useNavigate();
+
+  const handleFileSelect = (selectedFile) => {
+    setFile(selectedFile);
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    if (!file) {
+      alert("Please upload a genome file first.");
+      return;
+    }
+
+    navigate("/status");
+  };
+
   return (
     <div className="upload-genome">
-      <div className="upload-genome-header">
-        <h1 className="upload-genome-title">Upload Genome</h1>
-        <p className="upload-genome-subtitle">
-          Upload your genome sequence file in FASTA format to begin analysis.
+      <div className="upload-header">
+        <h1 className="upload-title">Upload Genome</h1>
+        <p className="upload-subtitle">
+          Upload your genome sequence file for analysis.
         </p>
       </div>
 
-      <div className="upload-genome-box">
-        <form className="upload-genome-form">
-          <div className="upload-genome-form-group">
-            <label>Genome Title</label>
-            <input type="text" placeholder="Enter genome title" />
-          </div>
+      <div className="upload-box">
+        <form onSubmit={handleSubmit}>
+          <FileUpload onFileSelect={handleFileSelect} />
 
-          <div className="upload-genome-form-group">
-            <label>Description</label>
-            <textarea
-              rows="4"
-              placeholder="Enter short description about the genome"
-            ></textarea>
-          </div>
-
-          <div className="upload-genome-form-group">
-            <label>Upload FASTA File</label>
-            <input type="file" accept=".fasta,.fa,.txt" />
-          </div>
-
-          <div className="upload-genome-note">
-            <p>Accepted file types: .fasta, .fa, .txt</p>
-            <p>Make sure your sequence follows FASTA format.</p>
-          </div>
-
-          <button type="submit" className="upload-genome-btn">
+          <button type="submit" className="upload-btn">
             Start Analysis
           </button>
         </form>

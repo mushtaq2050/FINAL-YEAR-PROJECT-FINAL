@@ -1,0 +1,46 @@
+.result-card {
+  background-color: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.result-card-header h2 {
+  margin-bottom: 20px;
+  color: #111827;
+  font-size: 28px;
+}
+
+.result-card-body {
+  color: #374151;
+  font-size: 16px;
+  overflow-x: auto;
+}
+
+.result-card-body table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.result-card-body th,
+.result-card-body td {
+  padding: 14px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+}
+
+.result-card-body th {
+  background-color: #f3f4f6;
+  color: #374151;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.result-card-body td {
+  font-size: 15px;
+  color: #374151;
+}
+
+.result-card-body tr:nth-child(even) {
+  background-color: #f9fafb;
+}

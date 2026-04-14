@@ -4,15 +4,21 @@ import "./Navbar.css";
 export default function Navbar() {
   return (
     <nav className="navbar">
-      <h2 className="navbar-logo">Genome Annotation Portal</h2>
+      <div className="navbar-container">
+        <Link to="/" className="navbar-logo">
+          GAP
+        </Link>
 
-      <ul className="navbar-links">
-        <li><Link to="/">Home</Link></li>
-        <li><Link to="/dashboard">Dashboard</Link></li>
-        <li><Link to="/upload">Upload</Link></li>
-        <li><Link to="/results">Results</Link></li>
-        <li><Link to="/login">Login</Link></li>
-      </ul>
+        <div className="navbar-links">
+          <Link to="/">Home</Link>
+          <Link to="/dashboard">Dashboard</Link>
+          <Link to="/upload">Upload</Link>
+          <Link to="/status">Status</Link>
+          <Link to="/results">Results</Link>
+          <Link to="/profile">Profile</Link>
+          <Link to="/login">Login</Link>
+        </div>
+      </div>
     </nav>
   );
 }

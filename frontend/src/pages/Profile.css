@@ -1,0 +1,88 @@
+.profile {
+  padding: 40px;
+  margin-bottom: 80px;
+}
+
+.profile-header {
+  margin-bottom: 30px;
+}
+
+.profile-title {
+  font-size: 36px;
+  color: #1e3a8a;
+  margin-bottom: 8px;
+}
+
+.profile-subtitle {
+  font-size: 16px;
+  color: #6b7280;
+}
+
+.profile-card {
+  background-color: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  margin-bottom: 25px;
+}
+
+.profile-card h2 {
+  margin-bottom: 18px;
+  color: #111827;
+}
+
+.profile-info p {
+  margin-bottom: 10px;
+  color: #374151;
+  font-size: 16px;
+}
+
+.profile-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+.profile-stat-box {
+  background-color: #f9fafb;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+}
+
+.profile-stat-box h3 {
+  margin-bottom: 10px;
+  color: #374151;
+  font-size: 18px;
+}
+
+.profile-stat-box p {
+  font-size: 28px;
+  color: #1e3a8a;
+  font-weight: bold;
+}
+
+.profile-table-wrapper {
+  overflow-x: auto;
+}
+
+.profile-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.profile-table th,
+.profile-table td {
+  padding: 14px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+}
+
+.profile-table th {
+  background-color: #f3f4f6;
+  color: #374151;
+}
+
+.profile-table tr:hover {
+  background-color: #f9fafb;
+}

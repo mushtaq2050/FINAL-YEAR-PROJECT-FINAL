@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 export default function Login() {
   return (
-    <div className="login444">
+    <div className="login">
       <div className="login-box">
         <h1 className="login-title">Login</h1>
         <p className="login-subtitle">Access your GAP dashboard</p>

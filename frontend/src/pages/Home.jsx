@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 export default function Home() {
   return (
     <div className="home">
-      <section className="home-hero">
+      <section className="home-hero222">
         <h1 className="home-title">Genome Annotation Portal</h1>
         <p className="home-subtitle">
           A web-based platform for gene prediction, functional annotation,

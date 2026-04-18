@@ -1,7 +1,24 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
 import "./Navbar.css";
 
 export default function Navbar() {
+  const navigate = useNavigate();
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    setIsLoggedIn(!!token);
+  }, []);
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    setIsLoggedIn(false);
+
+    // optional reload for full consistency
+    window.location.href = "/login";
+  };
+
   return (
     <nav className="navbar">
       <div className="navbar-container">
@@ -16,7 +33,14 @@ export default function Navbar() {
           <Link to="/status">Status</Link>
           <Link to="/results">Results</Link>
           <Link to="/profile">Profile</Link>
-          <Link to="/login">Login</Link>
+
+          {isLoggedIn ? (
+            <button className="navbar-logout-btn" onClick={handleLogout}>
+              Logout
+            </button>
+          ) : (
+            <Link to="/login">Login</Link>
+          )}
         </div>
       </div>
     </nav>

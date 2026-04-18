@@ -1,7 +1,26 @@
+
 import "./Home.css";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
 
 export default function Home() {
+  const navigate = useNavigate();
+
+  const [isLoggedIn, setIsLoggedIn] = useState(
+    localStorage.getItem("token") ? true : false
+  );
+
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    setIsLoggedIn(!!token);
+  }, []);
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    setIsLoggedIn(false);
+    navigate("/login");
+  };
+
   return (
     <div className="home">
       <section className="home-hero">
@@ -15,13 +34,22 @@ export default function Home() {
           <Link to="/upload" className="home-btn primary-btn">
             Start Analysis
           </Link>
-          <Link to="/login" className="home-btn secondary-btn">
-            Login
-          </Link>
+
+          {isLoggedIn ? (
+            <button
+              onClick={handleLogout}
+              className="home-btn secondary-btn"
+            >
+              Logout
+            </button>
+          ) : (
+            <Link to="/login" className="home-btn secondary-btn">
+              Login
+            </Link>
+          )}
         </div>
       </section>
-
-      <section className="home-features">
+<section className="home-features">
         <h2 className="section-title">Core Features</h2>
 
         <div className="features-grid">
@@ -65,6 +93,7 @@ export default function Home() {
           and efficiently without using many separate tools.
         </p>
       </section>
+      
     </div>
   );
 }

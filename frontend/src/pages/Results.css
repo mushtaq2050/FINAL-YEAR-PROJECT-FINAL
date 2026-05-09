@@ -50,3 +50,93 @@
   flex-direction: column;
   gap: 20px;
 }
+.annotation-message {
+  background-color: #f3f4f6;
+  color: #374151;
+  padding: 14px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 15px;
+  border-left: 4px solid #1e3a8a;
+}
+.visualization {
+  margin-top: 10px;
+}
+
+.viz-section {
+  margin-bottom: 30px;
+}
+
+.viz-section h3 {
+  margin-bottom: 15px;
+  color: #1e3a8a;
+  font-size: 22px;
+}
+
+.viz-section p {
+  color: #374151;
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.genome-track {
+  position: relative;
+  width: 100%;
+  height: 90px;
+  background-color: #e5e7eb;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.gene-block {
+  position: absolute;
+  top: 18px;
+  height: 54px;
+  background-color: #1e3a8a;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 45px;
+}
+
+.gene-label {
+  color: white;
+  font-size: 11px;
+  text-align: center;
+  font-weight: bold;
+  padding: 2px;
+  line-height: 1.3;
+}
+
+.gene-viz-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.gene-viz-table th,
+.gene-viz-table td {
+  padding: 14px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+}
+
+.gene-viz-table th {
+  background-color: #f3f4f6;
+  color: #374151;
+}
+.download-btn {
+  margin-top: 18px;
+  background-color: #1e3a8a;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+}
+
+.download-btn:hover {
+  background-color: #172554;
+}

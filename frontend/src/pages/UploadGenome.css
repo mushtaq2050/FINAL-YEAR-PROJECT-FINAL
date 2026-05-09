@@ -18,7 +18,7 @@
   color: #6b7280;
 }
 
-/* Card (same as dashboard) */
+/* Card */
 .upload-box {
   background-color: white;
   padding: 25px;
@@ -26,9 +26,39 @@
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
 }
 
-/* Button (same as dashboard) */
+/* Mode select */
+.upload-mode {
+  margin-bottom: 20px;
+}
+
+.upload-mode label {
+  display: block;
+  margin-bottom: 8px;
+  color: #374151;
+  font-weight: 600;
+}
+
+.upload-mode select {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 15px;
+}
+
+/* Fields */
+.upload-field {
+  margin-bottom: 20px;
+}
+
+.upload-field label {
+  display: block;
+  margin-bottom: 8px;
+  color: #374151;
+  font-weight: 600;
+}
+
+/* Button */
 .upload-btn {
-  margin-top: 20px;
   background-color: #1e3a8a;
   color: white;
   padding: 12px 18px;
@@ -40,4 +70,32 @@
 
 .upload-btn:hover {
   background-color: #172554;
+}
+
+/* Results */
+.upload-results {
+  margin-top: 30px;
+}
+
+.upload-results h2 {
+  margin-bottom: 20px;
+  color: #111827;
+}
+
+/* Table */
+.upload-results table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.upload-results th,
+.upload-results td {
+  padding: 14px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+}
+
+.upload-results th {
+  background-color: #f3f4f6;
+  color: #374151;
 }

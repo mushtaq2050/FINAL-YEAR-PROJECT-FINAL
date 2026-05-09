@@ -3,121 +3,57 @@
   margin-bottom: 80px;
 }
 
-.analysis-status-header {
-  margin-bottom: 30px;
-}
-
 .analysis-status-title {
   font-size: 36px;
   color: #1e3a8a;
-  margin-bottom: 8px;
-}
-
-.analysis-status-subtitle {
-  font-size: 16px;
-  color: #6b7280;
-}
-
-.analysis-status-box {
-  max-width: 800px;
-  background-color: white;
-  padding: 30px;
-  border-radius: 12px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-}
-
-.analysis-status-summary {
   margin-bottom: 30px;
 }
 
-.analysis-status-summary h2 {
-  margin-bottom: 15px;
-  color: #111827;
+.status-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
 }
 
-.analysis-status-summary p {
-  margin-bottom: 8px;
-  color: #374151;
-}
-
-.analysis-status-progress {
-  margin-bottom: 30px;
-}
-
-.analysis-status-progress h2 {
-  margin-bottom: 15px;
-  color: #111827;
-}
-
-.progress-bar {
-  width: 100%;
-  height: 18px;
-  background-color: #e5e7eb;
-  border-radius: 999px;
-  overflow: hidden;
-  margin-bottom: 10px;
-}
-
-.progress-fill {
-  width: 50%;
-  height: 100%;
-  background-color: #1e3a8a;
-}
-
-.progress-text {
-  color: #374151;
-  font-weight: bold;
-}
-
-.analysis-status-steps h2 {
-  margin-bottom: 15px;
-  color: #111827;
-}
-
-.status-step {
+.status-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 14px 16px;
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  font-size: 18px;
+  color: #111827;
+}
+
+.status-badge {
+  padding: 8px 18px;
   border-radius: 8px;
-  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: bold;
   text-transform: capitalize;
 }
 
-.status-step.completed {
+.status-badge.completed {
   background-color: #dcfce7;
   color: #166534;
 }
 
-.status-step.running {
-  background-color: #dbeafe;
-  color: #1d4ed8;
+.status-badge.running {
+  background-color: #fef3c7;
+  color: #92400e;
 }
 
-.status-step.pending {
-  background-color: #f3f4f6;
-  color: #6b7280;
+.status-badge.pending {
+  background-color: #e5e7eb;
+  color: #374151;
 }
 
-.step-name {
-  font-weight: 600;
-}
-
-.step-status {
-  font-size: 14px;
-  font-weight: bold;
-}
-.status-btn {
-  margin-top: 20px;
-  background-color: #1e3a8a;
-  color: white;
-  padding: 12px 18px;
-  border-radius: 8px;
-  font-weight: bold;
-  border: none;
-  cursor: pointer;
-}
-
-.status-btn:hover {
-  background-color: #172554;
+.status-empty {
+  background-color: white;
+  padding: 25px;
+  border-radius: 12px;
+  color: #374151;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
 }

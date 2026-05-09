@@ -1,23 +1,12 @@
-
 import "./Home.css";
 import { Link, useNavigate } from "react-router-dom";
-import { useState, useEffect } from "react";
 
 export default function Home() {
   const navigate = useNavigate();
-
-  const [isLoggedIn, setIsLoggedIn] = useState(
-    localStorage.getItem("token") ? true : false
-  );
-
-  useEffect(() => {
-    const token = localStorage.getItem("token");
-    setIsLoggedIn(!!token);
-  }, []);
+  const isLoggedIn = localStorage.getItem("token");
 
   const handleLogout = () => {
     localStorage.removeItem("token");
-    setIsLoggedIn(false);
     navigate("/login");
   };
 
@@ -27,7 +16,8 @@ export default function Home() {
         <h1 className="home-title">Genome Annotation Portal</h1>
         <p className="home-subtitle">
           A web-based platform for gene prediction, functional annotation,
-          mutation detection, and genome visualization.
+          mutation detection, codon usage analysis, CpG island detection, and
+          genome visualization.
         </p>
 
         <div className="home-buttons">
@@ -36,10 +26,7 @@ export default function Home() {
           </Link>
 
           {isLoggedIn ? (
-            <button
-              onClick={handleLogout}
-              className="home-btn secondary-btn"
-            >
+            <button onClick={handleLogout} className="home-btn secondary-btn">
               Logout
             </button>
           ) : (
@@ -49,7 +36,8 @@ export default function Home() {
           )}
         </div>
       </section>
-<section className="home-features">
+
+      <section className="home-features">
         <h2 className="section-title">Core Features</h2>
 
         <div className="features-grid">
@@ -65,17 +53,27 @@ export default function Home() {
 
           <div className="feature-card">
             <h3>Gene Prediction</h3>
-            <p>Predict genes using machine learning-based backend integration.</p>
+            <p>Predict genes using ORF-based gene prediction.</p>
           </div>
 
           <div className="feature-card">
             <h3>Functional Annotation</h3>
-            <p>Annotate genes using BLAST and InterProScan integration.</p>
+            <p>Annotate predicted genes using NCBI BLAST integration.</p>
           </div>
 
           <div className="feature-card">
             <h3>Mutation Detection</h3>
-            <p>Compare reference and mutant sequences for SNP detection.</p>
+            <p>Compare reference and sample sequences for SNP detection.</p>
+          </div>
+
+          <div className="feature-card">
+            <h3>Codon Usage Analysis</h3>
+            <p>Calculate codon frequency and usage percentage from genome sequence.</p>
+          </div>
+
+          <div className="feature-card">
+            <h3>CpG Island Detection</h3>
+            <p>Detect CpG-rich regions using GC content and observed/expected ratio.</p>
           </div>
 
           <div className="feature-card">
@@ -93,7 +91,6 @@ export default function Home() {
           and efficiently without using many separate tools.
         </p>
       </section>
-      
     </div>
   );
 }

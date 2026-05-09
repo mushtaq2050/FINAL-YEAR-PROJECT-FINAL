@@ -3,14 +3,18 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import AppRouter from "./router/AppRouter";
 
-function App() {
+export default function App() {
   return (
     <BrowserRouter>
-      <Navbar />
-      <AppRouter />
-      <Footer />
+      <div className="app-layout">
+        <Navbar />
+
+        <main className="app-main">
+          <AppRouter />
+        </main>
+
+        <Footer />
+      </div>
     </BrowserRouter>
   );
 }
-
-export default App;
